@@ -1,7 +1,7 @@
 {
   "name": "@astra-lab-group/astra-dsh-acp",
   "description": "ACP protocol adapter over the protocol host",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
