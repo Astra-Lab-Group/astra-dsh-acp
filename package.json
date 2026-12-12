@@ -1,7 +1,7 @@
 {
-  "name": "@astra-lab-group/astra-dsh-util-sexp",
-  "description": "Reader for the data subset of S-expressions: lists, symbols, strings, numbers",
-  "version": "0.1.0-alpha.2",
+  "name": "@astra-lab-group/astra-dsh-acp",
+  "description": "ACP protocol adapter over the protocol host",
+  "version": "0.1.0-alpha.1",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -10,37 +10,55 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./plugin": {
+      "types": "./lib/types/plugin.d.ts",
+      "default": "./lib/plugin.js"
+    },
+    "./ws": {
+      "types": "./lib/types/ws.d.ts",
+      "default": "./lib/ws.js"
+    },
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
   "files": [
     "lib/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
     "src"
   ],
   "license": "AGPL-3.0-or-later",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-util-sexp.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Astra-Lab-Group/astra-dsh-util-sexp/issues"
-  },
-  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-util-sexp#readme",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "1.4.0",
+    "@astra-lab-group/astra-dsh-protocol-host": "0.1.0-alpha.2",
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session-persistence": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-crypto": "^0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": "3.19.0",
+    "astra-dsh-session": "0.1.0-alpha.4",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.12",
     "typescript": "5.9.3",
     "vitest": "3.2.4"
   },
-  "engines": {
-    "node": ">=22"
-  }
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Astra-Lab-Group/astra-dsh-acp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Astra-Lab-Group/astra-dsh-acp/issues"
+  },
+  "homepage": "https://github.com/Astra-Lab-Group/astra-dsh-acp#readme"
 }

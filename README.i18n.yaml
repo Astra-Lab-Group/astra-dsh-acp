@@ -5,30 +5,46 @@
 # re-recorded.
 
 pairs:
-  - en: Description
-    zh: 描述
-  - en: Quick Start
-    zh: 快速开始
+  - en: Summary
+    zh: 概述
+  - en: Table of Contents
+    zh: 目录
+  - en: Why this exists
+    zh: 为什么存在
   - en: Usage
     zh: 用法
-  - en: Development
-    zh: 开发
-  - en: Contributing
-    zh: 参与贡献
-  - en: Licence
-    zh: 许可证
+  - en: Design notes
+    zh: 设计笔记
+  - en: Testing
+    zh: 测试
+  - en: Requirements
+    zh: 要求
+  - en: Dev Note
+    zh: 开发备注
+  - en: Model Experience
+    zh: 模型体验
+  - en: Known Limitations and Deferred Work
+    zh: 已知限制与延后工作
 en:
-  Description: 6b2ffc0d89cd4121
-  Quick Start: a99dfdfa32021b68
-  Usage: e48c321ac20e3691
-  Development: b4a21f0c5926320d
-  Contributing: 2dc5e2a2a8873475
-  Licence: d56ffbb29b3f9430
+  Summary: 7873a5849eb8dcdc
+  Table of Contents: b358c832ac586683
+  Why this exists: 925800091efd42e9
+  Usage: 9c7527d6c0dbb9c4
+  Design notes: f11be23fb0ce7bea
+  Testing: 93e2a591c0cc630d
+  Requirements: bfae48afcb502a6a
+  Dev Note: 5947afee0c31789c
+  Model Experience: 77f52df9ad2b5258
+  Known Limitations and Deferred Work: 18dbd970cf972928
 
 zh:
-  描述: 3e6d1de5d8a073ce
-  快速开始: 906aa5d8443d7a9e
-  用法: d176a862b96f6734
-  开发: 60263509de266978
-  参与贡献: 9bb2aa3fb7e6b7c7
-  许可证: 6e1807d0e4a193d5
+  概述: e603dee276e5e22c
+  目录: 1d41c87fd40040d8
+  为什么存在: 27cefb23030ed997
+  用法: b5970242ffa5f498
+  设计笔记: d6778a0c62dee1fe
+  测试: 754b46a6f04fb2ac
+  要求: 08a62e9f7172f2da
+  开发备注: a90f2fb208e563a7
+  模型体验: 76bda4f4b8bf7071
+  已知限制与延后工作: a9bbba255b9ac964

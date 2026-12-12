@@ -14,3 +14,10 @@
 # else is listed - the allowlist stays as small as the tree allows.
 allowBuilds:
   esbuild: true
+
+# The AH fork boundary: upstream @deepseek-ai/* packages type their session
+# surface against @deepseek-ai/dsh-session, while this package (and the harness
+# it runs in) uses the forked astra-dsh-session. AH's workspace provides the
+# same redirect.
+overrides:
+  "@deepseek-ai/dsh-session": "npm:astra-dsh-session@0.1.0-alpha.4"
