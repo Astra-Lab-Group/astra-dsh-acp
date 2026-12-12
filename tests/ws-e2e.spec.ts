@@ -14,18 +14,41 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'vitest'
 import { WebSocket } from 'ws'
 import { AcpClient } from '../src/client.ts'
+import { createServer } from '../src/server.ts'
 import { serveWs } from '../src/serve.ts'
 import type { AcpServer } from '../src/server.ts'
+import type { NewSessionRequest, SessionId } from '@agentclientprotocol/sdk'
 
 const here = dirname(fileURLToPath(import.meta.url))
 
 /** The fixture that serves ACP on a WebSocket, run from source so no build step is needed. */
 const fixture = resolve(here, 'fixtures', 'ws-agent.mjs')
 
-/** A factory that must never run: policy tests fail before the handshake. */
+/**
+ * A factory that must never run: policy tests fail before the handshake.
+ */
 const unusedServer = (): AcpServer => {
   throw new Error('the server factory must not run')
 }
+
+/**
+ * A factory for the one test that completes a handshake.
+ *
+ * The factory IS called once the upgrade succeeds — that is what the listener
+ * does with a connection it accepted — so a probe that only asserts the
+ * handshake must not count on it staying unused. This host answers nothing;
+ * the probe closes before it can matter.
+ */
+const idleServer = (): AcpServer =>
+  createServer({
+    host: {
+      capabilities: { loadSession: false, prompt: { image: false, audio: false, embeddedContext: false } },
+      info: { name: 'handshake-probe', version: '0.0.0' },
+      createSession: (_sessionId: SessionId, request: NewSessionRequest) => Promise.resolve({ cwd: request.cwd }),
+      prompt: () => Promise.resolve('end_turn'),
+      cancel: () => undefined,
+    },
+  })
 
 /** Opens the fixture's listener as a client and always tears it down. */
 async function withAgent<T>(body: (client: AcpClient) => Promise<T>): Promise<T> {
@@ -98,7 +121,7 @@ test('a wrong token is rejected at the handshake', async () => {
 })
 
 test('the right token completes the handshake', async () => {
-  const listener = await serveWs(unusedServer, { port: 0, token: 'right' })
+  const listener = await serveWs(idleServer, { port: 0, token: 'right' })
   try {
     const probe = new WebSocket(listener.url, { headers: { authorization: 'Bearer right' } })
     const opened = await new Promise<boolean>((resolveOpen) => {
