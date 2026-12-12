@@ -21,3 +21,10 @@ allowBuilds:
 # same redirect.
 overrides:
   "@deepseek-ai/dsh-session": "npm:astra-dsh-session@0.1.0-alpha.4"
+
+# Our own releases are younger than the age policy's window, and deliberately
+# so: the harness consumes the package this repository publishes. The policy
+# still applies to everything else.
+minimumReleaseAgeExclude:
+  - astra-dsh-session
+  - "@astra-lab-group/astra-dsh-protocol-host"
