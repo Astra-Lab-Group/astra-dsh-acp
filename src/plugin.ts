@@ -13,7 +13,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
-import type { Session, SessionEvent } from 'astra-dsh-session'
+import type { Session, SessionEvent } from '@astra-lab-group/astra-dsh-session'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import { createServer } from './server.js'
 import { serve } from './serve.js'
