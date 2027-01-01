@@ -1,7 +1,7 @@
 {
   "name": "@astra-lab-group/astra-dsh-acp",
   "description": "ACP protocol adapter over the protocol host",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -35,14 +35,14 @@
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "1.4.0",
-    "@astra-lab-group/astra-dsh-protocol-host": "0.1.0-alpha.2",
+    "@astra-lab-group/astra-dsh-protocol-host": "0.1.0-alpha.3",
     "@deepseek-ai/cordis": "4.1.0",
     "@deepseek-ai/dsh-agent": "0.2.2-rc.3",
     "@deepseek-ai/dsh-session-persistence": "0.2.2-rc.3",
     "@deepseek-ai/dsh-util-crypto": "0.2.2-rc.3",
     "@deepseek-ai/schemastery": "3.19.0",
-    "astra-dsh-session": "0.1.0-alpha.7",
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "@astra-lab-group/astra-dsh-session": "0.1.0-alpha.9"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
